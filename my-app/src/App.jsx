@@ -3,6 +3,7 @@ import './App.css'
 import { Banner } from './Componentes/Banner/banner'
 import { FormularioDeEvento } from './Componentes/FormularioDeEvento'
 import { Tema } from './Componentes/Tema'
+import { CardEvento } from './Componentes/CardEvento'
 //no react, componentes são funções
 //props é um objeto
 //props.AlgumaCoisa
@@ -44,6 +45,12 @@ function App() {
     },
   ]
 
+  const eventos = [{
+    capa:'https://raw.githubusercontent.com/viniciosneves/tecboard-assets/refs/heads/main/imagem_1.png',
+    tema:tema[0],
+    data: new Date(),
+    titulo: 'React é vida',
+  }]
 
   return (
 
@@ -52,25 +59,16 @@ function App() {
         <img src="/logo.png"></img>
       </header>
       <Banner />
-      <FormularioDeEvento />
-      <section>
-        <Tema props={tema[0]} />
-      </section>
-      <section>
-        <Tema props={tema[1]} />
-      </section>
-      <section>
-        <Tema props={tema[2]} />
-      </section>
-      <section>
-        <Tema props={tema[3]} />
-      </section>
-      <section>
-      <Tema props={tema[4]} />
-      </section>
-      <section>
-        <Tema props={tema[5]} />
-      </section>
+      <FormularioDeEvento tema={tema}/>
+      {tema.map(function (item) {
+        return (
+          <section key={item.id}>
+            <Tema props={item} />
+            <CardEvento  evento={eventos[0]}/>
+          </section>
+        )
+      })}
+     
 
 
     </main>
