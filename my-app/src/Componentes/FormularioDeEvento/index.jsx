@@ -8,7 +8,7 @@ import { ListaSuspensa } from '../ListaSuspensa'
 
 
 import './formulario-de-evento.estilo.css'
-export function FormularioDeEvento({ tema }) {
+export function FormularioDeEvento({ tema, aoSubmeter }) {
 
     function aoFormSubmetido(formData) {
 console.log('Formulário submetido', formData);
@@ -20,7 +20,8 @@ const evento = {
     data: new Date(formData.get('dataEvento')),
     titulo: formData.get('nomeEvento'),
 }
-console.log(evento)
+
+aoSubmeter(evento)
 }
     return (
         <form className="form-evento" action={aoFormSubmetido}>

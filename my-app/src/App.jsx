@@ -1,4 +1,5 @@
 
+import { useState } from 'react'
 import './App.css'
 import { Banner } from './Componentes/Banner/banner'
 import { FormularioDeEvento } from './Componentes/FormularioDeEvento'
@@ -18,6 +19,7 @@ import { CardEvento } from './Componentes/CardEvento'
 
 function App() {
 
+  
   const tema = [
     {
       id: 1,
@@ -45,12 +47,20 @@ function App() {
     },
   ]
 
-  const eventos = [{
+ 
+  const [eventos, setEventos] = useState([{
     capa:'https://raw.githubusercontent.com/viniciosneves/tecboard-assets/refs/heads/main/imagem_1.png',
     tema:tema[0],
     data: new Date(),
     titulo: 'React é vida',
-  }]
+  }])
+
+  function adicionarEvento(evento) {
+    // eventos.push(evento)
+    // console.log(eventos)
+
+    setEventos([...eventos, evento])
+  }
 
   return (
 
@@ -59,15 +69,36 @@ function App() {
         <img src="/logo.png"></img>
       </header>
       <Banner />
-      <FormularioDeEvento tema={tema}/>
-      {tema.map(function (item) {
+      <FormularioDeEvento tema={tema} aoSubmeter={adicionarEvento} />
+      <section className="container">
+        {tema.map(function (tema) {
+
+          if(!eventos.some(function(evento){
+            return evento.tema.id == tema.id
+          })){
+
+            return null
+          }
         return (
-          <section key={item.id}>
-            <Tema props={item} />
-            <CardEvento  evento={eventos[0]}/>
+          <section key={tema.id}>
+            <Tema props={tema} />
+            <div className="eventos">
+                {eventos
+                .filter(function(evento){
+                    return evento.tema.id == tema.id
+                })
+                .map(function (evento, index) {
+
+               return  <CardEvento  evento={evento} key ={index}/>
+            })}
+            </div>
+            
+           
           </section>
         )
       })}
+      </section>
+      
      
 
 
